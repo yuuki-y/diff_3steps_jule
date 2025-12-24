@@ -1,0 +1,29 @@
+# configs/base_config.yaml
+
+# --- Training Configuration ---
+training:
+  num_epochs: 1
+  batch_size: 2 # Adjust based on available memory
+  learning_rate: 1e-4
+  device: "auto" # "auto", "cpu", "cuda"
+
+# --- Model Configuration ---
+model:
+  ct_dim: 64 # Dimension of the input CT volume
+  feature_dim: 32 # Channel dimension for the tri-plane features
+  num_codes: 512 # Number of codes in each VQ codebook
+  encoder_args:
+    in_channels: 1
+    out_channels: 32 # Must match feature_dim
+  vq_args:
+    num_embeddings: 512 # Must match num_codes
+    embedding_dim: 32   # Must match feature_dim
+  decoder_args:
+    feature_dim: 32     # Must match feature_dim
+    num_planes: 3
+
+# --- Dataset Configuration ---
+dataset:
+  name: "DummyCTDataset"
+  num_samples: 10 # Total number of samples in the dataset
+  num_points_per_sample: 4096 # Number of points to sample per CT volume
